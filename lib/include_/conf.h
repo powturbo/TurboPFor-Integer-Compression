@@ -225,7 +225,7 @@ static ALWAYS_INLINE void               stof64(      void *cp, double           
 static ALWAYS_INLINE void               ltou32(unsigned           *x, const void *cp) { memcpy(x, cp, sizeof(*x)); } // ua read into ptr
 static ALWAYS_INLINE void               ltou64(unsigned long long *x, const void *cp) { memcpy(x, cp, sizeof(*x)); }
 
-  #elif defined(IC_ARCH_X86) || defined(IC_ARCH_RISCV) || defined(_MSC_VER) ||\
+  #elif defined(IC_ARCH_X86) || defined(_MSC_VER) ||\
     defined(__powerpc__) || defined(__s390__) ||\
     defined(__ARM_FEATURE_UNALIGNED) || defined(__aarch64__) || defined(__arm__) ||\
     defined(__ARM_ARCH_4__) || defined(__ARM_ARCH_4T__) || \
@@ -243,7 +243,7 @@ static ALWAYS_INLINE void               ltou64(unsigned long long *x, const void
 
 #define ltou32(_px_, _cp_) *(_px_) = *(unsigned *)(_cp_)
 
-    #if defined(IC_ARCH_X86) || defined(IC_ARCH_RISCV) || defined(__powerpc__) || defined(__s390__) || defined(_MSC_VER)
+    #if defined(IC_ARCH_X86) || defined(__powerpc__) || defined(__s390__) || defined(_MSC_VER)
 #define ctou64(_cp_)       (*(uint64_t *)(_cp_))
 #define ctof64(_cp_)       (*(double   *)(_cp_))
 
@@ -263,7 +263,7 @@ struct _PACKED doubleu   { double   d; };
 #define ltou64(_px_, _cp_) *(_px_) = ((struct longu *)(_cp_))->l
     #endif
 
-  #elif defined(__ARM_ARCH_7__) || defined(__ARM_ARCH_7A__) || defined(__ARM_ARCH_7M__) || defined(__ARM_ARCH_7R__) || defined(__ARM_ARCH_7S__)
+  #elif defined(IC_ARCH_RISCV) || defined(__ARM_ARCH_7__) || defined(__ARM_ARCH_7A__) || defined(__ARM_ARCH_7M__) || defined(__ARM_ARCH_7R__) || defined(__ARM_ARCH_7S__)
 struct _PACKED shortu    { unsigned short     s; };
 struct _PACKED unsignedu { unsigned           u; };
 struct _PACKED longu     { uint64_t           l; };
@@ -287,8 +287,8 @@ struct _PACKED doubleu   { double             d; };
 #define stof32(_cp_, _x_) ((struct floatu    *)(_cp_))->f = _x_
 #define stof64(_cp_, _x_) ((struct doubleu   *)(_cp_))->d = _x_
 
-#define ltou32(_cp_) *(_px_) = ((struct unsignedu *)(_cp_))->u
-#define ltou64(_cp_) *(_px_) = ((struct longu *)(_cp_))->l
+#define ltou32(_px_, _cp_) *(_px_) = ((struct unsignedu *)(_cp_))->u
+#define ltou64(_px_, _cp_) *(_px_) = ((struct longu *)(_cp_))->l
   #else
 #error "unknown cpu"
   #endif
